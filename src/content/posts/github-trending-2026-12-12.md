@@ -17,7 +17,7 @@ draft: false
 
 仓库地址：[mksglu/context-mode](https://github.com/mksglu/context-mode)
 
-今日趋势参考：469 stars today
+今日趋势参考：1,273 stars today
 
 ### 它是做什么的
 
@@ -44,42 +44,41 @@ A free, local plugin for 11 coding agents. It keeps tool output out of your agen
 
 它更像是在回答“模型怎样真正跑到设备上”这个工程问题，而不只是做一个演示页面。
 
-## 2. security-audit-skill
+## 2. gpui
 
-仓库地址：[cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill)
+仓库地址：[zed-industries/gpui](https://github.com/zed-industries/gpui)
 
-今日趋势参考：453 stars today
+今日趋势参考：648 stars today
 
 ### 它是做什么的
 
-A coding agent skill that turns your agent into a security auditor. It audits a whole codebase, reviews each change in CI against the result of that audit, and can go deeper with a six phase workflow of isolated agents that reproduces findings in a sandbox.
+GPUI is a GPU accelerated UI framework for Rust from the creators of Zed and Delta. It runs natively on macOS, Windows, Linux, and in the browser via WebAssembly (with experimental iOS support), and is free and open source under Apache 2.0.
 
 ### 核心功能
 
-- A full audit of a medium repository takes about 1 2.5 hours and $17 51 at effort medium; a small one 20 40 minutes.
-- Findings are strong leads from reading the code, not proof: the default audit runs no code. Confirm them before you act.
-- Two runs find different defects. For important code, let the agent run it twice; it merges both runs into one report.
-- The unit review reads the code that exists and writes a baseline: the content id of each reviewed file and the findings.
+- Fast: Draws directly on each platform's graphics API (Metal, DirectX 11, wgpu, WebAssembly) at 120fps.
+- Familiar layout & styling: Flexbox layout alongside spacing, colors, borders, and hover states written as Rust method calls that read like Tailwind classes.
+- Declarative views, explicit state: Views build element trees from state like React, without a Virtual DOM or hooks: update a plain Rust struct, call cx.notify(), and GPUI draws the next frame.
+- Proven in production: Powers Zed and Delta every millisecond across desktop and the web.
 
 ### 主要特点
 
-- 强调本地或端侧运行，适合对隐私和延迟敏感的场景。
-- 工具扩展和外部集成能力比较强，适合接入更复杂的工作流。
 - 跨平台覆盖面比较广，不局限于单一终端。
+- 仓库当前主要语言是 Rust，工程落地方向比较明确。
 
 ### 适合什么人
 
-适合在意数据掌控权的个人用户、自托管爱好者，以及需要媒体资产管理的小团队。
+适合移动端开发者、边缘 AI 团队，以及正在评估端侧模型落地方案的工程师。
 
 ### 一句话点评
 
-它更像是在回答“模型怎样真正跑到设备上”这个工程问题，而不只是做一个演示页面。
+它代表的不是又一个聊天壳，而是 Agent 正在进一步接近真实工作流。
 
 ## 3. LangBot
 
 仓库地址：[langbot-app/LangBot](https://github.com/langbot-app/LangBot)
 
-今日趋势参考：1,555 stars today
+今日趋势参考：926 stars today
 
 ### 它是做什么的
 
@@ -105,22 +104,22 @@ AI agents that work in your chats. Bring AI assistants into Slack, Discord, Tele
 
 它更像是在回答“模型怎样真正跑到设备上”这个工程问题，而不只是做一个演示页面。
 
-## 4. worldmonitor
+## 4. ARTEX
 
-仓库地址：[koala73/worldmonitor](https://github.com/koala73/worldmonitor)
+仓库地址：[BaaRai/ARTEX](https://github.com/BaaRai/ARTEX)
 
-今日趋势参考：673 stars today
+今日趋势参考：1,501 stars today
 
 ### 它是做什么的
 
-Real time global intelligence dashboard — AI powered news aggregation, geopolitical monitoring, and infrastructure tracking in a unified situational awareness interface.
+Autonomous penetration testing that keeps its receipts.
 
 ### 核心功能
 
-- Curated news feeds across global and regional categories, AI synthesized into briefs
-- Dual map engine — 3D globe (globe.gl) and WebGL flat map (deck.gl) with a shared map layer catalog
-- Panel inventory — concrete panel implementations across specialized variants
-- Cross stream correlation — military, economic, disaster, and escalation signal convergence
+- It explores, it doesn't chat. Goal decomposition, intent dispatch, worker execution and
+- Two graphs, one audit trail. The shared asset graph says what exists ; the per task
+- Findings with evidence. A recording MITM proxy and a browser extension capture real traffic;
+- Autonomy with brakes. Human in the loop approvals, argv prefix rules, scope/deny gates,
 
 ### 主要特点
 
@@ -136,36 +135,35 @@ Real time global intelligence dashboard — AI powered news aggregation, geopoli
 
 这类项目的吸引力不只在功能本身，更在于它把“数据主权”做成了真正可用的产品体验。
 
-## 5. khazix-skills
+## 5. PathOfBuilding-PoE2
 
-仓库地址：[KKKKhazix/khazix-skills](https://github.com/KKKKhazix/khazix-skills)
+仓库地址：[PathOfBuildingCommunity/PathOfBuilding-PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2)
 
-今日趋势参考：175 stars today
+今日趋势参考：108 stars today
 
 ### 它是做什么的
 
-这里的每个 Skill 都是 Agent 能直接加载的结构化指令集，遵循 Agent Skills 开放标准。Claude Code、Codex、Qoder、Kimi Code、iFlow、CodeBuddy、Cursor 等 40+ 支持该标准的 Agent 都能装。
+Head over to the Releases page to download the install wizard or portable zip.
 
 ### 核心功能
 
-- “这个方案也让 Gemini 独立出一份”：各出各的思路，主助手核对完合出一份给你
-- “让 GPT 看看我的方案”：帮忙查查漏洞和风险，说说换它会怎么做
-- “这块交给 Codex 来做”：给它一个干净的独立副本干活，不碰当前文件，验收没问题再合进来
-- “让 GPT 审一下刚才的改动”：自动带上未提交改动和新建文件，按轻重列出问题，主助手回代码核实后再处理
+- Comprehensive offence + defence calculations:
+- Calculate your skill DPS, damage over time, life/mana/ES totals and much more!
+- Can factor in auras, buffs, charges, curses, monster resistances and more, to estimate your effective DPS
+- Also calculates life/mana reservations
 
 ### 主要特点
 
-- 工具扩展和外部集成能力比较强，适合接入更复杂的工作流。
-- 仓库当前主要语言是 Python，工程落地方向比较明确。
-- 社区关注度已经比较高，资料和生态通常会更成熟一些。
+- 强调本地或端侧运行，适合对隐私和延迟敏感的场景。
+- 仓库当前主要语言是 Lua，工程落地方向比较明确。
 
 ### 适合什么人
 
-适合已经把 AI 引入开发流程、希望提升自动化和代码理解效率的工程师。
+适合移动端开发者、边缘 AI 团队，以及正在评估端侧模型落地方案的工程师。
 
 ### 一句话点评
 
-它代表的不是又一个聊天壳，而是 Agent 正在进一步接近真实工作流。
+它更像是在回答“模型怎样真正跑到设备上”这个工程问题，而不只是做一个演示页面。
 
 ## 结语
 
@@ -181,9 +179,9 @@ Real time global intelligence dashboard — AI powered news aggregation, geopoli
 
 - GitHub Trending（2026年12月12日）：[https://github.com/trending](https://github.com/trending)
 - mksglu/context-mode：[https://github.com/mksglu/context-mode](https://github.com/mksglu/context-mode)
-- cloudflare/security-audit-skill：[https://github.com/cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill)
+- zed-industries/gpui：[https://github.com/zed-industries/gpui](https://github.com/zed-industries/gpui)
 - langbot-app/LangBot：[https://github.com/langbot-app/LangBot](https://github.com/langbot-app/LangBot)
-- koala73/worldmonitor：[https://github.com/koala73/worldmonitor](https://github.com/koala73/worldmonitor)
-- KKKKhazix/khazix-skills：[https://github.com/KKKKhazix/khazix-skills](https://github.com/KKKKhazix/khazix-skills)
+- BaaRai/ARTEX：[https://github.com/BaaRai/ARTEX](https://github.com/BaaRai/ARTEX)
+- PathOfBuildingCommunity/PathOfBuilding-PoE2：[https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2)
 
 *本文由 GitHub Actions 于 2026年12月12日 自动生成，并基于 GitHub Trending 页面与仓库 README 信息整理。*
