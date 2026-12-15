@@ -11,14 +11,16 @@
   --line-divider: rgba(255, 255, 255, 0.10);
   --line-color: rgba(255, 255, 255, 0.12);
 }
-html.dark body {
+/* 背景渐变放在 fixed 层上铺满视口，滚动到底部也不会露出色带断层 */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+}
+html.dark body::after {
   background:
     radial-gradient(900px 520px at 12% -6%, rgba(139, 92, 246, 0.38), transparent 62%),
     radial-gradient(820px 500px at 88% 2%, rgba(236, 72, 153, 0.26), transparent 62%),
     radial-gradient(760px 620px at 55% 108%, rgba(59, 130, 246, 0.28), transparent 62%),
     linear-gradient(180deg, #0b0718 0%, #120a2e 55%, #0b0718 100%);
-  background-attachment: fixed;
-  min-height: 100vh;
 }
 html.dark .card-base {
   backdrop-filter: blur(14px) saturate(1.25);
@@ -47,7 +49,7 @@ html.dark .custom-md .admonition, html.dark .custom-md blockquote {
 
 /* ---------- light: blue-grey winter sky, wind-blown snow ---------- */
 :root:not(.dark) {
-  --page-bg: #b9c9dc;
+  --page-bg: #d3dde9; /* = 亮色渐变末端色，避免底部断层 */
   --card-bg: rgba(248, 250, 253, 0.78);
   --float-panel-bg: rgba(255, 255, 255, 0.88);
   --btn-regular-bg: rgba(120, 145, 190, 0.16);
@@ -56,38 +58,38 @@ html.dark .custom-md .admonition, html.dark .custom-md blockquote {
   --line-divider: rgba(90, 115, 160, 0.22);
   --line-color: rgba(90, 115, 160, 0.26);
 }
-html:not(.dark) body {
+html:not(.dark) body::after {
   background:
     radial-gradient(900px 520px at 12% -8%, rgba(190, 205, 228, 0.55), transparent 62%),
     radial-gradient(820px 520px at 92% 6%, rgba(168, 184, 214, 0.50), transparent 60%),
     radial-gradient(760px 620px at 50% 112%, rgba(226, 234, 245, 0.65), transparent 62%),
     linear-gradient(180deg, #7e93b2 0%, #9db0c7 34%, #bccadb 62%, #d3dde9 100%);
-  background-attachment: fixed;
-  min-height: 100vh;
 }
 /* petal mode: spring pink melting into blue-grey */
-html:not(.dark)[data-particle="petal"] body {
+html:not(.dark)[data-particle="petal"] {
+  --page-bg: #eecfd9; /* = 花瓣渐变末端色 */
+}
+html:not(.dark)[data-particle="petal"] body::after {
   background:
     radial-gradient(900px 520px at 12% -8%, rgba(251, 207, 232, 0.65), transparent 62%),
     radial-gradient(820px 520px at 92% 6%, rgba(249, 168, 212, 0.42), transparent 60%),
     radial-gradient(760px 620px at 50% 112%, rgba(255, 241, 246, 0.75), transparent 62%),
     linear-gradient(180deg, #8fa0bf 0%, #b3a6c6 34%, #d9bccd 64%, #eecfd9 100%);
-  background-attachment: fixed;
 }
 /* distant snowy hills along the bottom, light mode only */
 html:not(.dark) body::before {
   content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 30vh;
   z-index: 0; pointer-events: none; opacity: 0.6;
   background:
-    radial-gradient(120% 90% at 8% 115%, #e8eef6 55%, rgba(232, 238, 246, 0) 56%),
-    radial-gradient(110% 85% at 88% 118%, #dfe8f2 52%, rgba(223, 232, 242, 0) 53%),
-    radial-gradient(90% 70% at 50% 125%, #eef4ff 58%, rgba(238, 244, 255, 0) 59%);
+    radial-gradient(120% 90% at 8% 115%, #e8eef6 48%, rgba(232, 238, 246, 0) 62%),
+    radial-gradient(110% 85% at 88% 118%, #dfe8f2 45%, rgba(223, 232, 242, 0) 60%),
+    radial-gradient(90% 70% at 50% 125%, #eef4ff 50%, rgba(238, 244, 255, 0) 64%);
 }
 html:not(.dark)[data-particle="petal"] body::before {
   background:
-    radial-gradient(120% 90% at 8% 115%, #f7e3ec 55%, rgba(247, 227, 236, 0) 56%),
-    radial-gradient(110% 85% at 88% 118%, #f2d7e4 52%, rgba(242, 215, 228, 0) 53%),
-    radial-gradient(90% 70% at 50% 125%, #fbeef3 58%, rgba(251, 238, 243, 0) 59%);
+    radial-gradient(120% 90% at 8% 115%, #f7e3ec 48%, rgba(247, 227, 236, 0) 62%),
+    radial-gradient(110% 85% at 88% 118%, #f2d7e4 45%, rgba(242, 215, 228, 0) 60%),
+    radial-gradient(90% 70% at 50% 125%, #fbeef3 50%, rgba(251, 238, 243, 0) 64%);
 }
 html:not(.dark) .card-base {
   backdrop-filter: blur(14px) saturate(1.15);
@@ -151,6 +153,13 @@ html.dark #particle-switch { opacity: 0.45; border-color: rgba(196, 181, 253, 0.
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.dark body, html:not(.dark) body { background-attachment: scroll; }
   #particle-switch, #particle-switch .thumb { transition: none; }
+}
+
+/* ---------- embroidery cloth cards (static, no flutter) ---------- */
+.embroidery-card {
+  box-shadow: 0 24px 60px rgba(2, 0, 16, 0.45);
+}
+html:not(.dark) .embroidery-card {
+  box-shadow: 0 24px 55px rgba(96, 125, 190, 0.35);
 }
