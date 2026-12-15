@@ -1,3 +1,6 @@
 .DS_Store
 .astro/
 node_modules/
+
+# 构建时生成的刺绣卡片图
+public/embroidery/
