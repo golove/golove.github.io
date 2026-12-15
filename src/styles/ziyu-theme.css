@@ -1,4 +1,6 @@
-/* 紫玉主题：极光星空 + 毛玻璃卡片（用户验收的预览落地版） */
+/* 紫玉主题：深色极光星空 / 亮色风雪·花瓣 + 毛玻璃卡片（用户验收预览落地版） */
+
+/* ---------- dark: aurora starry sky ---------- */
 :root.dark {
   --page-bg: #0b0718;
   --card-bg: rgba(30, 20, 64, 0.55);
@@ -17,10 +19,6 @@ html.dark body {
     linear-gradient(180deg, #0b0718 0%, #120a2e 55%, #0b0718 100%);
   background-attachment: fixed;
   min-height: 100vh;
-}
-#ziyu-stars {
-  position: fixed; inset: 0; width: 100%; height: 100%;
-  z-index: 0; pointer-events: none;
 }
 html.dark .card-base {
   backdrop-filter: blur(14px) saturate(1.25);
@@ -46,6 +44,113 @@ html.dark .custom-md .admonition, html.dark .custom-md blockquote {
   background: linear-gradient(92deg, rgba(236, 72, 153, 0.14), rgba(139, 92, 246, 0.10));
   border-radius: 0.75rem;
 }
+
+/* ---------- light: blue-grey winter sky, wind-blown snow ---------- */
+:root:not(.dark) {
+  --page-bg: #b9c9dc;
+  --card-bg: rgba(248, 250, 253, 0.78);
+  --float-panel-bg: rgba(255, 255, 255, 0.88);
+  --btn-regular-bg: rgba(120, 145, 190, 0.16);
+  --btn-regular-bg-hover: rgba(120, 145, 190, 0.28);
+  --btn-regular-bg-active: rgba(120, 145, 190, 0.38);
+  --line-divider: rgba(90, 115, 160, 0.22);
+  --line-color: rgba(90, 115, 160, 0.26);
+}
+html:not(.dark) body {
+  background:
+    radial-gradient(900px 520px at 12% -8%, rgba(190, 205, 228, 0.55), transparent 62%),
+    radial-gradient(820px 520px at 92% 6%, rgba(168, 184, 214, 0.50), transparent 60%),
+    radial-gradient(760px 620px at 50% 112%, rgba(226, 234, 245, 0.65), transparent 62%),
+    linear-gradient(180deg, #7e93b2 0%, #9db0c7 34%, #bccadb 62%, #d3dde9 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+/* petal mode: spring pink melting into blue-grey */
+html:not(.dark)[data-particle="petal"] body {
+  background:
+    radial-gradient(900px 520px at 12% -8%, rgba(251, 207, 232, 0.65), transparent 62%),
+    radial-gradient(820px 520px at 92% 6%, rgba(249, 168, 212, 0.42), transparent 60%),
+    radial-gradient(760px 620px at 50% 112%, rgba(255, 241, 246, 0.75), transparent 62%),
+    linear-gradient(180deg, #8fa0bf 0%, #b3a6c6 34%, #d9bccd 64%, #eecfd9 100%);
+  background-attachment: fixed;
+}
+/* distant snowy hills along the bottom, light mode only */
+html:not(.dark) body::before {
+  content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 30vh;
+  z-index: 0; pointer-events: none; opacity: 0.6;
+  background:
+    radial-gradient(120% 90% at 8% 115%, #e8eef6 55%, rgba(232, 238, 246, 0) 56%),
+    radial-gradient(110% 85% at 88% 118%, #dfe8f2 52%, rgba(223, 232, 242, 0) 53%),
+    radial-gradient(90% 70% at 50% 125%, #eef4ff 58%, rgba(238, 244, 255, 0) 59%);
+}
+html:not(.dark)[data-particle="petal"] body::before {
+  background:
+    radial-gradient(120% 90% at 8% 115%, #f7e3ec 55%, rgba(247, 227, 236, 0) 56%),
+    radial-gradient(110% 85% at 88% 118%, #f2d7e4 52%, rgba(242, 215, 228, 0) 53%),
+    radial-gradient(90% 70% at 50% 125%, #fbeef3 58%, rgba(251, 238, 243, 0) 59%);
+}
+html:not(.dark) .card-base {
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  border: 1px solid rgba(147, 168, 220, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 24px 55px rgba(96, 125, 190, 0.28);
+}
+html:not(.dark) a.card-base:hover, html:not(.dark) .card-base:hover {
+  border-color: rgba(244, 114, 182, 0.55);
+}
+html:not(.dark) .custom-md table th {
+  background: linear-gradient(92deg, rgba(124, 92, 214, 0.75), rgba(214, 93, 158, 0.65));
+  color: #fff;
+}
+html:not(.dark) .custom-md .admonition, html:not(.dark) .custom-md blockquote {
+  border-left: 4px solid #f472b6;
+  background: linear-gradient(92deg, rgba(236, 72, 153, 0.10), rgba(139, 92, 246, 0.08));
+  border-radius: 0.75rem;
+}
+
+/* ---------- shared sky canvas (stars / snow / petals) ---------- */
+#ziyu-sky {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+
+/* ---------- snow / petal capsule switch in the navbar ---------- */
+#particle-switch {
+  position: relative; display: inline-flex; align-items: center; align-self: center;
+  margin: 0 0.25rem; padding: 3px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(147, 168, 220, 0.45);
+  background: rgba(139, 92, 246, 0.12); font-family: inherit;
+  transition: transform 0.3s, border-color 0.3s, opacity 0.3s;
+}
+#particle-switch:hover { transform: translateY(-1px); border-color: rgba(244, 114, 182, 0.6); }
+#particle-switch .opt {
+  position: relative; z-index: 1; padding: 3px 11px; border-radius: 999px;
+  font-size: 0.85rem; line-height: 1.5; white-space: nowrap; opacity: 0.75;
+  transition: color 0.35s, opacity 0.35s;
+}
+#particle-switch .thumb {
+  position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px);
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(147, 197, 253, 0.85), rgba(196, 181, 253, 0.85));
+  box-shadow: 0 3px 12px rgba(96, 125, 190, 0.35);
+  transition: transform 0.45s cubic-bezier(0.6, -0.15, 0.25, 1.25), background 0.45s;
+}
+html[data-particle="petal"] #particle-switch .thumb {
+  transform: translateX(100%);
+  background: linear-gradient(90deg, rgba(249, 168, 212, 0.9), rgba(244, 114, 182, 0.85));
+  box-shadow: 0 3px 12px rgba(219, 39, 119, 0.30);
+}
+html[data-particle="snow"] #particle-switch .opt-snow,
+html[data-particle="petal"] #particle-switch .opt-petal {
+  color: #fff; font-weight: 700; opacity: 1;
+  text-shadow: 0 1px 4px rgba(60, 40, 110, 0.35);
+}
+html.dark #particle-switch { opacity: 0.45; border-color: rgba(196, 181, 253, 0.35); }
+@media (max-width: 640px) {
+  #particle-switch .opt { padding: 3px 7px; font-size: 0.75rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html.dark body { background-attachment: scroll; }
+  html.dark body, html:not(.dark) body { background-attachment: scroll; }
+  #particle-switch, #particle-switch .thumb { transition: none; }
 }
