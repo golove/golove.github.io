@@ -490,9 +490,12 @@ function buildPostContent({ today, repositories, editorial }) {
 
 	const overviewRows = repositories
 		.map((item, index) => {
-			const oneLiner = (item.introParagraphs[0] || item.repo.description || item.trendingDescription || "")
+			const rawOneLiner = (item.introParagraphs[0] || item.repo.description || item.trendingDescription || "")
 				.replace(/\|/g, "｜")
-				.slice(0, 60);
+				.replace(/\s+/g, " ")
+				.trim();
+			const firstSentence = rawOneLiner.match(/^[^。！？.!?]*[。！？.!?]/)?.[0] ?? rawOneLiner;
+			const oneLiner = firstSentence.length <= 70 ? firstSentence : `${firstSentence.slice(0, 67).replace(/[，、；：,;:]+$/, "")}…`;
 			return `| ${index + 1} | [${item.repo.name}](${item.repo.html_url}) | ${item.starsToday ? `+${item.starsToday}` : "—"} | ${item.repo.language ?? "—"} | ${oneLiner} |`;
 		})
 		.join("\n");
