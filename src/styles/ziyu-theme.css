@@ -1,0 +1,51 @@
+/* 紫玉主题：极光星空 + 毛玻璃卡片（用户验收的预览落地版） */
+:root.dark {
+  --page-bg: #0b0718;
+  --card-bg: rgba(30, 20, 64, 0.55);
+  --float-panel-bg: rgba(24, 16, 52, 0.82);
+  --btn-regular-bg: rgba(139, 92, 246, 0.18);
+  --btn-regular-bg-hover: rgba(139, 92, 246, 0.30);
+  --btn-regular-bg-active: rgba(139, 92, 246, 0.42);
+  --line-divider: rgba(255, 255, 255, 0.10);
+  --line-color: rgba(255, 255, 255, 0.12);
+}
+html.dark body {
+  background:
+    radial-gradient(900px 520px at 12% -6%, rgba(139, 92, 246, 0.38), transparent 62%),
+    radial-gradient(820px 500px at 88% 2%, rgba(236, 72, 153, 0.26), transparent 62%),
+    radial-gradient(760px 620px at 55% 108%, rgba(59, 130, 246, 0.28), transparent 62%),
+    linear-gradient(180deg, #0b0718 0%, #120a2e 55%, #0b0718 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+#ziyu-stars {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+html.dark .card-base {
+  backdrop-filter: blur(14px) saturate(1.25);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 12px 36px rgba(2, 0, 16, 0.45);
+}
+html.dark a.card-base:hover, html.dark .card-base:hover {
+  border-color: rgba(236, 72, 153, 0.45);
+}
+html.dark h1 {
+  background: linear-gradient(92deg, #ffffff 5%, #c4b5fd 45%, #f9a8d4 95%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+html.dark .custom-md table th {
+  background: linear-gradient(92deg, rgba(139, 92, 246, 0.55), rgba(236, 72, 153, 0.45));
+  color: #fff;
+}
+html.dark .custom-md table td { border-color: rgba(255, 255, 255, 0.10); }
+html.dark .custom-md .admonition, html.dark .custom-md blockquote {
+  border-left: 4px solid #ec4899;
+  background: linear-gradient(92deg, rgba(236, 72, 153, 0.14), rgba(139, 92, 246, 0.10));
+  border-radius: 0.75rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.dark body { background-attachment: scroll; }
+}
