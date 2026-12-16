@@ -397,3 +397,126 @@ html:not(.dark)[data-particle="petal"] .cloth-about { --fab1: #7a4a6e; --fab2: #
   color: rgba(243,233,210,0.9) !important;
 }
 .cloth-about .cloth-md .card-github:hover { background: rgba(0,0,0,0.30) !important; }
+
+/* ---------- embroidery cloth: post detail page (static, no flutter) ---------- */
+/* 文章详情整块布；保留大标题，不重复放刺绣横幅图，避免标题出现两遍 */
+.cloth-post { --fab1: #2e2a5e; --fab2: #1c1a42; }
+.cloth-prev { --fab1: #5c2e3e; --fab2: #3d1c2c; }
+.cloth-next { --fab1: #2e4a3a; --fab2: #1c3226; }
+html:not(.dark) .cloth-post { --fab1: #4a4a7a; --fab2: #32325a; }
+html:not(.dark) .cloth-prev { --fab1: #7a4558; --fab2: #522c3c; }
+html:not(.dark) .cloth-next { --fab1: #3d6a52; --fab2: #274a38; }
+html:not(.dark)[data-particle="petal"] .cloth-post { --fab1: #5a4a7a; --fab2: #3e325a; }
+
+/* 刺绣大标题 */
+.cloth-post-title {
+  color: #f6ecd4 !important; -webkit-text-fill-color: #f6ecd4;
+  background: none !important;
+}
+.cloth-post-title::before { background: #d8a84a !important; }
+/* 字数/阅读时长：布面印刷 */
+.cloth-post-stats { color: rgba(243,233,210,0.62); text-shadow: 0 1px 1px rgba(0,0,0,0.5); }
+.cloth-post-stats > div > div:first-child {
+  background: rgba(0,0,0,0.20) !important; color: #e8c476 !important;
+  border: 1.5px dashed rgba(216,168,74,0.55);
+}
+/* 元信息金线胶囊 */
+.cloth-post-meta .meta-icon {
+  background: rgba(0,0,0,0.20) !important; color: #e8c476 !important;
+  border: 1.5px dashed rgba(216,168,74,0.55); border-radius: 999px;
+}
+.cloth-post-meta .text-50, .cloth-post-meta a {
+  color: rgba(243,233,210,0.92) !important; text-shadow: 0 1px 1px rgba(0,0,0,0.5);
+}
+.cloth-post-meta a {
+  padding: 0.08rem 0.65rem; border-radius: 999px;
+  border: 2px dashed rgba(216,168,74,0.65); background: rgba(0,0,0,0.14);
+}
+.cloth-post-meta a:hover { border-color: rgba(216,168,74,0.95); background: rgba(0,0,0,0.26); }
+.cloth-post-divider { border-bottom: 2px dashed rgba(216,168,74,0.55); }
+
+/* 正文布面印刷 */
+.cloth-post .cloth-md { color: rgba(243,233,210,0.92); text-shadow: 0 1px 1px rgba(0,0,0,0.45); }
+.cloth-post .cloth-md :is(p, li, td, strong, em) { color: rgba(243,233,210,0.92); }
+.cloth-post .cloth-md :is(h1, h2, h3, h4) {
+  color: #f6ecd4; font-weight: 900; letter-spacing: 0.04em;
+  -webkit-text-fill-color: #f6ecd4; background: none;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.55), 0 -1px 1px rgba(255,255,255,0.3), 1px 2px 2px rgba(0,0,0,0.35);
+}
+.cloth-post .cloth-md h2 {
+  display: flex; align-items: center; gap: 0.55rem;
+}
+.cloth-post .cloth-md h2::after {
+  content: ""; flex: 1; border-top: 2px dashed rgba(216,168,74,0.55);
+}
+.cloth-post .cloth-md a:not(.no-styling) {
+  color: #e8c476; text-decoration: underline dashed rgba(216,168,74,0.7);
+  text-underline-offset: 3px;
+}
+.cloth-post .cloth-md a:not(.no-styling):hover { background: rgba(0,0,0,0.22); }
+/* 速览表：金线虚线框、金字表头、虚线行分隔 */
+.cloth-post .cloth-md table {
+  border: 2px dashed rgba(216,168,74,0.65); border-radius: 0.75rem;
+  background: rgba(0,0,0,0.14);
+}
+.cloth-post .cloth-md table th {
+  background: rgba(0,0,0,0.28) !important; color: #e8c476 !important;
+  border-bottom: 2px dashed rgba(216,168,74,0.65);
+}
+.cloth-post .cloth-md table td {
+  border-color: rgba(243,233,210,0.16) !important;
+  border-bottom: 1.5px dashed rgba(243,233,210,0.18);
+}
+/* 点评/引用：金虚线左框 */
+.cloth-post .cloth-md .admonition, .cloth-post .cloth-md blockquote {
+  border-left: 4px dashed #d8a84a !important;
+  background: rgba(0,0,0,0.18) !important; border-radius: 0.75rem;
+  color: rgba(243,233,210,0.92);
+}
+.cloth-post .cloth-md .admonition-title { color: #e8c476 !important; }
+/* 代码 */
+.cloth-post .cloth-md code {
+  background: rgba(0,0,0,0.30); color: #f0d9a0;
+  border: 1.5px dashed rgba(216,168,74,0.45);
+}
+.cloth-post .cloth-md pre {
+  border: 2px dashed rgba(216,168,74,0.55) !important;
+  background: rgba(0,0,0,0.38) !important;
+}
+.cloth-post .cloth-md hr { border-color: rgba(216,168,74,0.5); border-top-style: dashed; }
+.cloth-post .cloth-md img { border: 2px dashed rgba(216,168,74,0.45); border-radius: 0.75rem; }
+.cloth-post .license-container {
+  background: rgba(0,0,0,0.20) !important;
+  border: 2px dashed rgba(216,168,74,0.55);
+  color: rgba(243,233,210,0.88) !important;
+}
+.cloth-post .license-container :is(div, a, span) { color: rgba(243,233,210,0.88) !important; }
+
+/* 上下篇布面小卡 */
+.cloth-nav-title { color: rgba(243,233,210,0.92); text-shadow: 0 1px 1px rgba(0,0,0,0.5); }
+.cloth-prev svg, .cloth-next svg { color: #e8c476 !important; }
+
+/* 目录布面小卡（宽屏右侧 TOC） */
+#toc table-of-contents {
+  display: block; position: relative; padding: 1rem 0.75rem; border-radius: 1rem;
+  --fab1: #274b57; --fab2: #17323d;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.045) 0 2px, rgba(0,0,0,0.06) 2px 4px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0 2px, rgba(0,0,0,0.055) 2px 4px),
+    linear-gradient(145deg, var(--fab1), var(--fab2));
+  border: 1px solid rgba(216,168,74,0.28);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 14px 34px rgba(0,0,0,0.35);
+}
+html:not(.dark) #toc table-of-contents { --fab1: #3d6a72; --fab2: #27454c; }
+#toc table-of-contents::after {
+  content: ""; position: absolute; inset: 7px; border: 2px dashed rgba(216,168,74,0.85);
+  border-radius: inherit; pointer-events: none;
+}
+#toc table-of-contents a { color: rgba(243,233,210,0.85); text-shadow: 0 1px 1px rgba(0,0,0,0.5); }
+#toc table-of-contents a:hover { background: rgba(0,0,0,0.20); }
+#toc table-of-contents a .text-50, #toc table-of-contents a .text-30 { color: rgba(243,233,210,0.85) !important; }
+#toc table-of-contents a.visible .text-50 { color: #e8c476 !important; font-weight: 700; }
+#toc #active-indicator {
+  background: rgba(0,0,0,0.20) !important;
+  border: 2px dashed rgba(216,168,74,0.75) !important;
+}
