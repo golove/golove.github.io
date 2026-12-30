@@ -94,17 +94,18 @@ html[data-mode="star"] .article a{color:#ffb9d9}
 .mini .thumb.img{height:150px;margin-bottom:12px}
 .article img{display:block;margin:18px auto;max-width:100%;height:auto}
 
-/* 瀑布流自由排列：卡片大小不固定，按内容高度在列里自然堆叠填满空缺。
-   头条大卡整行保留在瀑布流上方 */
+/* 横向优先瀑布流（assets/masonry.js）：按文章顺序逐张放入当前最短列，
+   第一行从左到右排满，不留大空块。头条大卡整行保留在上方。
+   无 JS 时退回普通三列网格（卡片仍完整可见，只是行高不齐）。 */
 .headline{margin-bottom:22px}
 .headline .card .thumb{height:300px}
-.masonry{columns:3;column-gap:22px}
-.masonry .card{break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;
- width:100%;margin:0 0 22px;display:inline-block;vertical-align:top}
+.masonry{position:relative}
+.masonry:not(.is-ready){display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.masonry.is-ready .card{position:absolute;top:0;left:0;margin:0}
 /* 封面高度错落，卡片更不整齐划一 */
 .masonry .card:nth-child(3n) .thumb.img{height:210px}
 .masonry .card:nth-child(4n) .thumb.img{height:120px}
 .masonry .card:nth-child(5n) .thumb.img{height:260px}
 .masonry .card:nth-child(7n) .thumb.img{height:170px}
-@media(max-width:1020px){.masonry{columns:2}}
-@media(max-width:640px){.masonry{columns:1}.headline .card .thumb{height:210px}}
+@media(max-width:1020px){.masonry:not(.is-ready){grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.masonry:not(.is-ready){grid-template-columns:1fr}.headline .card .thumb{height:210px}}

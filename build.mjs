@@ -140,13 +140,13 @@ function page(title, desc, body) {
   return `<!doctype html><html lang="zh-CN" data-mode="petal"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · golove</title><meta name="description" content="${esc(desc)}">
-<link rel="stylesheet" href="/assets/style.css?v=20261230-masonry"><link rel="alternate" type="application/rss+xml" href="/rss.xml">
+<link rel="stylesheet" href="/assets/style.css?v=20261230-masonry2"><link rel="alternate" type="application/rss+xml" href="/rss.xml">
 </head><body>
 <canvas id="fg" aria-hidden="true"></canvas><canvas id="bg" aria-hidden="true"></canvas>
 <div class="wrap">${nav}
 ${body}
 <footer>✿ 自在飞花轻似梦，无边丝雨细如愁 ✿</footer></div>
-<script src="/assets/bg.js?v=20261230-masonry"></script></body></html>`;
+<script src="/assets/masonry.js?v=20261230-masonry2"></script><script src="/assets/bg.js?v=20261230-masonry2"></script></body></html>`;
 }
 
 const card = (p, big = false) => `<article class="card${big ? "" : " mini"}">
@@ -170,7 +170,7 @@ if (existsSync(path.join(ROOT, "public"))) {
   await cp(path.join(ROOT, "public"), DIST, { recursive: true, force: false }).catch(() => {});
 }
 
-// 首页：头条大卡 + 瀑布流自由排列（卡片按内容高度填满，不留空块）
+// 首页：头条大卡 + 横向优先瀑布流（masonry.js 按最短列从左到右填满，不留空块）
 const [head, ...rest] = posts;
 await write("index.html", page("golove 的绣布杂志", "自动收集 GitHub Trending，也记录自己做的软件和生活。", `
 <section class="hero"><small id="hero-kicker">PETAL · PLUM BEHIND GLASS · EMBROIDERED</small>
