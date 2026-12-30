@@ -140,13 +140,13 @@ function page(title, desc, body) {
   return `<!doctype html><html lang="zh-CN" data-mode="petal"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · golove</title><meta name="description" content="${esc(desc)}">
-<link rel="stylesheet" href="/assets/style.css?v=20261230-coverflow2"><link rel="alternate" type="application/rss+xml" href="/rss.xml">
+<link rel="stylesheet" href="/assets/style.css?v=20261230-cfperf"><link rel="alternate" type="application/rss+xml" href="/rss.xml">
 </head><body>
 <canvas id="fg" aria-hidden="true"></canvas><canvas id="bg" aria-hidden="true"></canvas><canvas id="bg-front" aria-hidden="true"></canvas>
 <div class="wrap">${nav}
 ${body}
 <footer>✿ 自在飞花轻似梦，无边丝雨细如愁 ✿</footer></div>
-<script src="/assets/coverflow.js?v=20261230-coverflow2"></script><script src="/assets/masonry.js?v=20261230-coverflow2"></script><script src="/assets/bg.js?v=20261230-coverflow2"></script></body></html>`;
+<script src="/assets/coverflow.js?v=20261230-cfperf"></script><script src="/assets/masonry.js?v=20261230-cfperf"></script><script src="/assets/bg.js?v=20261230-cfperf"></script></body></html>`;
 }
 
 const card = (p, big = false) => `<article class="card${big ? "" : " mini"}">
@@ -158,8 +158,8 @@ ${p.description ? `<p>${esc(p.description)}</p>` : ""}
 
 // Coverflow 精选行：取最新 15 篇（带图优先排前），头条下方一行立体轮播
 const coverCard = (p) => `<article class="cf-card"><a href="/posts/${p.slug}/" draggable="false">
-<div class="cf-img">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" draggable="false" onerror="this.remove()">` : ""}</div>
-<div class="cf-shade"><span class="tag">${esc(p.category)}</span>
+<div class="cf-img">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" width="496" height="670" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">` : ""}</div>
+<div class="cf-dim"></div><div class="cf-shade"><span class="tag">${esc(p.category)}</span>
 <h3>${esc(p.title)}</h3><div class="meta">${esc(p.date)}</div></div></a></article>`;
 const coverflow = (ps) => ps.length < 3 ? "" : `
 <section class="coverflow" aria-label="精选文章">

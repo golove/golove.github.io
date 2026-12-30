@@ -123,12 +123,11 @@ html[data-mode="star"] .article a{color:#ffb9d9}
 .cf-head h2{font-size:24px;margin:0;background:var(--title-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cf-head span{color:var(--meta);font-size:14px}
 .cf-stage{position:relative;height:392px;perspective:1350px;perspective-origin:50% 50%;overflow:hidden;cursor:grab;touch-action:pan-y;outline:none;
- -webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);
- mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+}
 .cf-stage.dragging{cursor:grabbing}
 .cf-stage:focus-visible{box-shadow:inset 0 0 0 2px var(--gold2)}
 .cf-card{position:absolute;left:50%;top:50%;width:clamp(196px,21vw,248px);aspect-ratio:3/4.05;border-radius:14px;overflow:hidden;
- border:1px solid var(--card-border);box-shadow:0 14px 34px #4a2d5a38;
+ border:1px solid var(--card-border);box-shadow:0 10px 24px #4a2d5a30;contain:layout style;backface-visibility:hidden;-webkit-backface-visibility:hidden;
  transform-style:preserve-3d;will-change:transform;user-select:none;-webkit-user-drag:none;background:#3a2450}
 .cf-card:after{content:'';position:absolute;inset:7px;border:1.5px dashed #e8c47699;border-radius:9px;pointer-events:none;z-index:3;opacity:var(--cf-shade,0)}
 .cf-card a{display:block;height:100%;text-decoration:none;color:inherit}
@@ -140,9 +139,10 @@ html[data-mode="star"] .article a{color:#ffb9d9}
 .cf-card h3{margin:0 0 5px;font-size:19px;line-height:1.42;color:#fff;filter:none;background:none;-webkit-background-clip:initial;
  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .cf-card .meta{color:#f3d9e8;font-size:13px}
+.cf-dim{position:absolute;inset:0;background:#14081f;opacity:0;pointer-events:none;z-index:1}
 .cf-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:120;width:40px;height:40px;border-radius:999px;
  border:1.5px dashed #c9973f88;background:var(--nav-bg);color:var(--nav-ink);font-size:19px;cursor:pointer;
- backdrop-filter:blur(12px) saturate(1.6);-webkit-backdrop-filter:blur(12px) saturate(1.6);box-shadow:0 8px 22px #4a2d5a33;opacity:.0;transition:opacity .25s,transform .25s}
+ box-shadow:0 8px 22px #4a2d5a33;opacity:.0;transition:opacity .25s,transform .25s}
 .coverflow:hover .cf-nav,.cf-stage:focus-visible .cf-nav{opacity:1}
 .cf-nav:hover{transform:translateY(-50%) scale(1.08)}
 .cf-prev{left:34px}.cf-next{right:34px}
@@ -150,3 +150,7 @@ html[data-mode="star"] .article a{color:#ffb9d9}
 .cf-dot{width:7px;height:7px;border-radius:999px;border:0;padding:0;cursor:pointer;background:#b45a8c55;transition:all .3s}
 .cf-dot.on{width:22px;background:linear-gradient(90deg,#b45a8c,#c9973f)}
 @media(max-width:640px){.coverflow{margin:6px -28px 24px}.cf-stage{height:300px}.cf-card{width:min(172px,46vw)}.cf-nav{display:none}}
+
+/* coverflow 滑动期间降载：导航毛玻璃模糊减半，避免与 3D 卡片抢 GPU */
+html.cf-moving nav{backdrop-filter:blur(7px) saturate(1.4);-webkit-backdrop-filter:blur(7px) saturate(1.4)}
+html.cf-moving .cf-card{box-shadow:0 6px 16px #4a2d5a26}

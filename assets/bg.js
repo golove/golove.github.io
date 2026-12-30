@@ -217,7 +217,11 @@ function draw(now){
  ctx.globalAlpha=1;
  drawPlum(t);
 }
-function loop(now){if(!running)return;draw(now);raf=requestAnimationFrame(loop);}
+var frameNo=0;
+function loop(now){if(!running)return;frameNo++;
+ /* coverflow 滑动时花瓣隔帧绘制，把帧预算让给卡片合成 */
+ if(!(frameNo%2&&document.documentElement.classList.contains("cf-moving")))draw(now);
+ raf=requestAnimationFrame(loop);}
 function setMode(m,save){
  mode=m;document.documentElement.setAttribute("data-mode",m);
  var P=MODES[m];

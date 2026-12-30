@@ -37,37 +37,53 @@
     return d;
   });
 
-  const cardW = () => cards[0].offsetWidth || 240;
+  // 卡宽缓存：render 每帧读 offsetWidth 会强制同步布局，是滑动卡顿主因之一
+  let W = cards[0].offsetWidth || 240;
+  const cardW = () => W;
+  const dims = cards.map(c => c.querySelector(".cf-dim"));
+  let lastCenter = -1, lastPos = NaN;
+  const shadeQ = new Array(N).fill(-1), dimQ = new Array(N).fill(-1), visQ = new Array(N).fill(true);
   const CENTER = 0.82;  // centerSpacing（×卡宽），Motion 默认 0.8
   const SPREAD = 0.33;  // spread（×卡宽），Motion 默认 0.3，参考图侧条 ≈0.28W
   const DEPTH = 0.50;   // 首步后退（×卡宽），Motion 默认 0.5，略减以免邻卡缩太小
   const TURN = 72;      // 远卡 rotateY 上限，参考图 ≈70°
 
   function render() {
-    const W = cardW();
+    if (Math.abs(pos - lastPos) < 0.0004) return; // 位置没动就不写 DOM
+    lastPos = pos;
     const centerIdx = Math.round(pos);
-    cards.forEach((card, i) => {
-      const off = i - pos;
-      const abs = Math.abs(off);
-      const sign = Math.sign(off);
-      // 横向：第一步走满 centerSpacing，之后每步只走 spread —— 远卡被挤成一条排向边缘
-      const x = sign * W * (abs <= 1
-        ? abs * CENTER
-        : CENTER + (abs - 1) * SPREAD);
-      // 纵深：首步后退 DEPTH，之后缓增，远卡高度只略缩（参考图远卡几乎等高）
+    for (let i = 0; i < N; i++) {
+      const off = i - pos, abs = Math.abs(off), sign = Math.sign(off);
+      const vis = abs <= 8.2;
+      if (vis !== visQ[i]) { visQ[i] = vis; cards[i].style.visibility = vis ? "" : "hidden"; }
+      if (!vis) continue;
+      const x = sign * W * (abs <= 1 ? abs * CENTER : CENTER + (abs - 1) * SPREAD);
       const z = -W * (Math.min(abs, 1) * DEPTH + Math.max(abs - 1, 0) * 0.07);
-      // 转角随距离饱和：|off|=1 → 48°，2 → 58°，4 → 64°，7 → 67°（72·a/(a+0.5)）
       const ry = -sign * TURN * abs / (abs + 0.5);
-      card.style.transform =
-        `translate(-50%,-50%) translateX(${x.toFixed(1)}px) translateZ(${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg)`;
-      card.style.zIndex = String(100 - Math.round(abs * 10));
-      // 不淡出（参考图边缘出血仍实色）；只轻微压暗侧卡，标题只在近中心时显形
-      card.style.filter = `brightness(${(1 - Math.min(abs, 4) * 0.045).toFixed(3)})`;
-      card.style.setProperty("--cf-shade", String(Math.max(0, 1 - abs * 1.15)));
-      card.classList.toggle("is-center", centerIdx === i);
-      card.setAttribute("aria-hidden", abs > 7.6 ? "true" : "false");
-    });
-    dots.forEach((d, i) => d.classList.toggle("on", i === centerIdx));
+      // 只写 transform（合成器属性）；不再写 filter:brightness（每帧整卡重绘大图）
+      cards[i].style.transform =
+        `translate(-50%,-50%) translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg)`;
+      // 压暗改黑色遮罩 opacity（合成器），且量化到 0.02 才写，避免无谓样式失效
+      const dim = Math.round(Math.min(abs, 4) * 0.045 / 0.02) * 0.02;
+      if (dim !== dimQ[i]) { dimQ[i] = dim; if (dims[i]) dims[i].style.opacity = dim.toFixed(2); }
+      const shade = Math.round(Math.max(0, 1 - abs * 1.15) / 0.02) * 0.02;
+      if (shade !== shadeQ[i]) { shadeQ[i] = shade; cards[i].style.setProperty("--cf-shade", shade.toFixed(2)); }
+    }
+    if (centerIdx !== lastCenter) {
+      // zIndex / is-center / 圆点只在中心卡变化时写，不每帧 toggle 15 张
+      cards.forEach((card, i) => {
+        card.style.zIndex = String(100 - Math.round(Math.abs(i - centerIdx) * 10));
+        card.classList.toggle("is-center", centerIdx === i);
+      });
+      dots.forEach((d, i) => d.classList.toggle("on", i === centerIdx));
+      lastCenter = centerIdx;
+    }
+  }
+  // 滑动期间给 <html> 打标：CSS 降导航毛玻璃，bg.js 把花瓣降到隔帧绘制
+  let moving = false;
+  function setMoving(on) {
+    if (on === moving) return; moving = on;
+    document.documentElement.classList.toggle("cf-moving", on);
   }
 
   // 弹簧积分：stiffness 170 / damping 27（ζ≈1.03，微过阻尼不回弹过头），与帧率无关
@@ -78,13 +94,14 @@
     vel += accel * dt;
     pos += vel * dt;
     if (Math.abs(target - pos) < 0.0008 && Math.abs(vel) < 0.004) {
-      pos = target; vel = 0; render(); raf = null; return;
+      pos = target; vel = 0; render(); raf = null; setMoving(false); return;
     }
     render();
     raf = requestAnimationFrame(animate);
   }
   function kick() {
     if (reduced) { pos = target; vel = 0; render(); return; }
+    setMoving(true);
     if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(animate); }
   }
   function go(i) {
@@ -102,7 +119,7 @@
   });
 
   // 拖动：1:1 跟手（位移按 centerSpacing 换算成张数），松手带惯性甩到目标张
-  let dragging = false, startX = 0, startPos = 0, moved = 0;
+  let dragging = false, startX = 0, startPos = 0, moved = 0, dragRaf = null;
   let lastX = 0, lastMoveT = 0, dragVel = 0; // 张/秒
   stage.addEventListener("pointerdown", (e) => {
     dragging = true; moved = 0; startX = lastX = e.clientX; startPos = pos;
@@ -110,7 +127,7 @@
     if (raf) { cancelAnimationFrame(raf); raf = null; }
     vel = 0;
     stage.setPointerCapture(e.pointerId);
-    stage.classList.add("dragging");
+    stage.classList.add("dragging"); setMoving(true);
   });
   stage.addEventListener("pointermove", (e) => {
     if (!dragging) return;
@@ -128,7 +145,8 @@
     if (next < 0) next = next * 0.35;
     if (next > N - 1) next = N - 1 + (next - (N - 1)) * 0.35;
     pos = target = next;
-    render();
+    // pointermove 可能比刷新率密，合并到下一帧再渲染
+    if (!dragRaf) dragRaf = requestAnimationFrame(() => { dragRaf = null; render(); });
   });
   const endDrag = () => {
     if (!dragging) return;
@@ -162,6 +180,14 @@
     wheelAcc = 0;
   }, { passive: false });
 
-  addEventListener("resize", render);
+  let resizeT = 0;
+  addEventListener("resize", () => {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(() => { W = cards[0].offsetWidth || W; lastPos = NaN; render(); }, 80);
+  });
   render();
+  // 空闲时逐张预解码封面图，避免滑动到未解码大图时主线程解码卡顿
+  const imgs = cards.map(c => c.querySelector("img")).filter(Boolean);
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
+  idle(() => { let i = 0; const step = () => { if (i < imgs.length) { imgs[i++].decode?.().catch(() => {}); setTimeout(step, 60); } }; step(); });
 })();
