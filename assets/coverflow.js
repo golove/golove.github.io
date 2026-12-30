@@ -121,21 +121,30 @@
   // 拖动：1:1 跟手（位移按 centerSpacing 换算成张数），松手带惯性甩到目标张
   let dragging = false, startX = 0, startPos = 0, moved = 0, dragRaf = null;
   let lastX = 0, lastMoveT = 0, dragVel = 0; // 张/秒
+  let dragPointerId = null, captured = false, suppressClickUntil = 0;
   stage.addEventListener("pointerdown", (e) => {
     // 左右按钮在 stage 里面：若在这里 setPointerCapture，click 会被重定向到 stage，
     // 按钮永远收不到 click（圆点在 stage 外所以一直正常）。按钮按下直接放行。
     if (e.target.closest(".cf-nav")) return;
     dragging = true; moved = 0; startX = lastX = e.clientX; startPos = pos;
     dragVel = 0; lastMoveT = performance.now();
+    dragPointerId = e.pointerId; captured = false;
     if (raf) { cancelAnimationFrame(raf); raf = null; }
     vel = 0;
-    stage.setPointerCapture(e.pointerId);
-    stage.classList.add("dragging"); setMoving(true);
+    // 不在 pointerdown 就 setPointerCapture：捕获会把随后的 click 重定向到 stage，
+    // 卡片链接永远收不到点击（中间卡进不了文章、侧卡也转不过来）。
+    // 等位移超过点击阈值、确认是拖动后再捕获，单击的 click 就能正常落到卡片上。
   });
   stage.addEventListener("pointermove", (e) => {
     if (!dragging) return;
     const dx = e.clientX - startX;
     moved = Math.max(moved, Math.abs(dx));
+    if (!captured && moved > 8) {
+      // 确认是拖动才捕获指针（之后 click 落到 stage，不会误触发卡片链接）
+      captured = true;
+      try { stage.setPointerCapture(dragPointerId); } catch { /* 已释放则忽略 */ }
+      stage.classList.add("dragging"); setMoving(true);
+    }
     const now = performance.now();
     const dt = (now - lastMoveT) / 1000;
     if (dt > 0.004) {
@@ -155,12 +164,20 @@
     if (!dragging) return;
     dragging = false;
     stage.classList.remove("dragging");
+    if (moved > 8) suppressClickUntil = performance.now() + 350; // 拖动松手不算点击
+    setTimeout(() => { moved = 0; }, 0); // click 事件之后清掉，免得键盘回车被旧拖动误伤
     // 惯性投影 0.22 秒再取整；速度交给弹簧，松手不顿挫
     vel = Math.max(-6, Math.min(6, dragVel));
     go(Math.round(pos + vel * 0.22));
   };
-  stage.addEventListener("pointerup", endDrag);
-  stage.addEventListener("pointercancel", endDrag);
+  // pointerup 挂 window：未捕获的单击若在 stage 外松手，stage 收不到 pointerup，
+  // dragging 会残留；捕获后的拖动事件也会冒泡到 window，两种情况都覆盖。
+  addEventListener("pointerup", endDrag);
+  addEventListener("pointercancel", endDrag);
+  // 拖动后紧随的 click 在捕获阶段吞掉，免得误点卡片/按钮（双保险）
+  stage.addEventListener("click", (e) => {
+    if (performance.now() < suppressClickUntil) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
 
   // 点击：侧卡先转到中间，中间卡才进文章；拖动后不触发
   cards.forEach((card, i) => {
