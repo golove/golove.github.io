@@ -60,8 +60,9 @@ function drawSky(t,dt){
    s.y+=s.fall*dt*.55;s.x+=Math.sin(t*.7+s.ph)*.00012;
    if(s.y>1.02){s.y=-.02;s.x=Math.random();}
    x=s.x*W+Math.sin(t*s.sway+s.ph)*14*s.depth;y=s.y*H;
-   ctx.globalAlpha=.4+.5*s.depth;ctx.fillStyle="#ffffff";
-   ctx.beginPath();ctx.arc(x,y,s.r*1.7*s.depth+.6,0,6.29);ctx.fill();}
+   ctx.globalAlpha=.55+.45*s.depth;ctx.fillStyle="#ffffff";
+   ctx.beginPath();ctx.arc(x,y,s.r*1.9*s.depth+.8,0,6.29);ctx.fill();
+   ctx.globalAlpha=.28*s.depth;ctx.strokeStyle="#8fb0d4";ctx.lineWidth=1;ctx.stroke();}
  }else{ /* petal：博客花瓣形状（尖头瓣+叶脉），风力阵风横飞 */
   var gust=Math.sin(t*.23)*.5+Math.sin(t*.071)*.5;
   for(i=0;i<sky.length;i++){s=sky[i];

@@ -140,13 +140,13 @@ function page(title, desc, body) {
   return `<!doctype html><html lang="zh-CN" data-mode="petal"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · golove</title><meta name="description" content="${esc(desc)}">
-<link rel="stylesheet" href="/assets/style.css?v=20261230-cardfix3"><link rel="alternate" type="application/rss+xml" href="/rss.xml">
+<link rel="stylesheet" href="/assets/style.css?v=20261230-cardfix4"><link rel="alternate" type="application/rss+xml" href="/rss.xml">
 </head><body>
 <canvas id="fg" aria-hidden="true"></canvas><canvas id="bg" aria-hidden="true"></canvas>
 <div class="wrap">${nav}
 ${body}
 <footer>✿ 自在飞花轻似梦，无边丝雨细如愁 ✿</footer></div>
-<script src="/assets/bg.js?v=20261230-cardfix3"></script></body></html>`;
+<script src="/assets/bg.js?v=20261230-cardfix4"></script></body></html>`;
 }
 
 const card = (p, big = false) => `<article class="card${big ? "" : " mini"}">
@@ -172,13 +172,13 @@ if (existsSync(path.join(ROOT, "public"))) {
 
 // 首页：J 版杂志布局
 const [head, ...rest] = posts;
-const side = rest.slice(0, 3), rows = rest.slice(3);
+const side = rest.slice(0, 4), under = rest.slice(4, 6), rows = rest.slice(6);
 await write("index.html", page("golove 的绣布杂志", "自动收集 GitHub Trending，也记录自己做的软件和生活。", `
 <section class="hero"><small id="hero-kicker">PETAL · PLUM BEHIND GLASS · EMBROIDERED</small>
 <h1 id="hero-title">花瓣落下，红梅在侧</h1>
 <p id="hero-desc">自动收集 GitHub Trending，也记录自己做的软件和生活。</p>
 <span class="hint" id="hero-hint">右上角可切换 花瓣 / 星空 / 雪花</span></section>
-${head ? `<div class="grid">${card(head, true)}<div class="side">${side.map((p) => card(p)).join("")}</div></div>` : ""}
+${head ? `<div class="grid"><div class="maincol">${card(head, true)}${under.map((p) => card(p)).join("")}</div><div class="side">${side.map((p) => card(p)).join("")}</div></div>` : ""}
 <div class="list">${rows.map((p) => card(p)).join("")}</div>`));
 
 // 文章页
