@@ -140,13 +140,13 @@ function page(title, desc, body) {
   return `<!doctype html><html lang="zh-CN" data-mode="petal"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · golove</title><meta name="description" content="${esc(desc)}">
-<link rel="stylesheet" href="/assets/style.css?v=20261230-cfclick"><link rel="alternate" type="application/rss+xml" href="/rss.xml">
+<link rel="stylesheet" href="/assets/style.css?v=20261230-cfdedup"><link rel="alternate" type="application/rss+xml" href="/rss.xml">
 </head><body>
 <canvas id="fg" aria-hidden="true"></canvas><canvas id="bg" aria-hidden="true"></canvas><canvas id="bg-front" aria-hidden="true"></canvas>
 <div class="wrap">${nav}
 ${body}
 <footer>✿ 自在飞花轻似梦，无边丝雨细如愁 ✿</footer></div>
-<script src="/assets/coverflow.js?v=20261230-cfclick"></script><script src="/assets/masonry.js?v=20261230-cfclick"></script><script src="/assets/bg.js?v=20261230-cfclick"></script></body></html>`;
+<script src="/assets/coverflow.js?v=20261230-cfdedup"></script><script src="/assets/masonry.js?v=20261230-cfdedup"></script><script src="/assets/bg.js?v=20261230-cfdedup"></script></body></html>`;
 }
 
 const card = (p, big = false) => `<article class="card${big ? "" : " mini"}">
@@ -156,7 +156,7 @@ ${p.image ? `<div class="thumb img"><img src="${esc(p.image)}" alt="${esc(p.titl
 ${p.description ? `<p>${esc(p.description)}</p>` : ""}
 <div class="meta">${esc(p.date)}${p.tags.length ? " · " + p.tags.map(esc).join(" / ") : ""}</div></article>`;
 
-// Coverflow 精选行：取最新 15 篇（带图优先排前），头条下方一行立体轮播
+// Coverflow 精选行：最新 15 篇，头条下方一行立体轮播；瀑布流从第 16 篇开始，不重复
 const coverCard = (p) => `<article class="cf-card"><a href="/posts/${p.slug}/" draggable="false">
 <div class="cf-img">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" width="496" height="670" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">` : ""}</div>
 <div class="cf-dim"></div><div class="cf-shade"><span class="tag">${esc(p.category)}</span>
@@ -184,15 +184,15 @@ if (existsSync(path.join(ROOT, "public"))) {
 }
 
 // 首页：头条大卡 + 横向优先瀑布流（masonry.js 按最短列从左到右填满，不留空块）
-const [head, ...rest] = posts;
+const [head] = posts;
 await write("index.html", page("golove 的绣布杂志", "自动收集 GitHub Trending，也记录自己做的软件和生活。", `
 <section class="hero"><small id="hero-kicker">PETAL · PLUM BEHIND GLASS · EMBROIDERED</small>
 <h1 id="hero-title">花瓣落下，红梅在侧</h1>
 <p id="hero-desc">自动收集 GitHub Trending，也记录自己做的软件和生活。</p>
 <span class="hint" id="hero-hint">右上角可切换 花瓣 / 星空 / 雪花</span></section>
 ${head ? `<div class="headline">${card(head, true)}</div>` : ""}
-${coverflow([...posts].sort((a,b)=>(b.image?1:0)-(a.image?1:0)).slice(0,15))}
-<div class="masonry">${rest.map((p) => card(p)).join("")}</div>`));
+${coverflow(posts.slice(0,15))}
+<div class="masonry">${posts.slice(15).map((p) => card(p)).join("")}</div>`));
 
 // 文章页
 for (const p of posts) {
