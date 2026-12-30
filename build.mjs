@@ -140,13 +140,13 @@ function page(title, desc, body) {
   return `<!doctype html><html lang="zh-CN" data-mode="petal"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · golove</title><meta name="description" content="${esc(desc)}">
-<link rel="stylesheet" href="/assets/style.css?v=20261230-cardfix4"><link rel="alternate" type="application/rss+xml" href="/rss.xml">
+<link rel="stylesheet" href="/assets/style.css?v=20261230-masonry"><link rel="alternate" type="application/rss+xml" href="/rss.xml">
 </head><body>
 <canvas id="fg" aria-hidden="true"></canvas><canvas id="bg" aria-hidden="true"></canvas>
 <div class="wrap">${nav}
 ${body}
 <footer>✿ 自在飞花轻似梦，无边丝雨细如愁 ✿</footer></div>
-<script src="/assets/bg.js?v=20261230-cardfix4"></script></body></html>`;
+<script src="/assets/bg.js?v=20261230-masonry"></script></body></html>`;
 }
 
 const card = (p, big = false) => `<article class="card${big ? "" : " mini"}">
@@ -170,16 +170,15 @@ if (existsSync(path.join(ROOT, "public"))) {
   await cp(path.join(ROOT, "public"), DIST, { recursive: true, force: false }).catch(() => {});
 }
 
-// 首页：J 版杂志布局
+// 首页：头条大卡 + 瀑布流自由排列（卡片按内容高度填满，不留空块）
 const [head, ...rest] = posts;
-const side = rest.slice(0, 4), under = rest.slice(4, 6), rows = rest.slice(6);
 await write("index.html", page("golove 的绣布杂志", "自动收集 GitHub Trending，也记录自己做的软件和生活。", `
 <section class="hero"><small id="hero-kicker">PETAL · PLUM BEHIND GLASS · EMBROIDERED</small>
 <h1 id="hero-title">花瓣落下，红梅在侧</h1>
 <p id="hero-desc">自动收集 GitHub Trending，也记录自己做的软件和生活。</p>
 <span class="hint" id="hero-hint">右上角可切换 花瓣 / 星空 / 雪花</span></section>
-${head ? `<div class="grid"><div class="maincol">${card(head, true)}${under.map((p) => card(p)).join("")}</div><div class="side">${side.map((p) => card(p)).join("")}</div></div>` : ""}
-<div class="list">${rows.map((p) => card(p)).join("")}</div>`));
+${head ? `<div class="headline">${card(head, true)}</div>` : ""}
+<div class="masonry">${rest.map((p) => card(p)).join("")}</div>`));
 
 // 文章页
 for (const p of posts) {
@@ -190,14 +189,14 @@ ${p.html}</article>`));
 }
 
 // 归档 / 标签 / 分类 / 关于 / 404
-await write("archive/index.html", page("归档", "全部文章", `<section class="hero"><h1>归档</h1><p>共 ${posts.length} 篇</p></section><div class="list">${posts.map((p) => card(p)).join("")}</div>`));
+await write("archive/index.html", page("归档", "全部文章", `<section class="hero"><h1>归档</h1><p>共 ${posts.length} 篇</p></section><div class="masonry">${posts.map((p) => card(p)).join("")}</div>`));
 const byTag = new Map(), byCat = new Map();
 for (const p of posts) {
   for (const t of p.tags) byTag.set(t, [...(byTag.get(t) || []), p]);
   byCat.set(p.category, [...(byCat.get(p.category) || []), p]);
 }
-for (const [t, ps] of byTag) await write(`tags/${t}/index.html`, page(`标签 ${t}`, t, `<section class="hero"><h1># ${esc(t)}</h1></section><div class="list">${ps.map((p) => card(p)).join("")}</div>`));
-for (const [c, ps] of byCat) await write(`category/${c}/index.html`, page(`分类 ${c}`, c, `<section class="hero"><h1>${esc(c)}</h1></section><div class="list">${ps.map((p) => card(p)).join("")}</div>`));
+for (const [t, ps] of byTag) await write(`tags/${t}/index.html`, page(`标签 ${t}`, t, `<section class="hero"><h1># ${esc(t)}</h1></section><div class="masonry">${ps.map((p) => card(p)).join("")}</div>`));
+for (const [c, ps] of byCat) await write(`category/${c}/index.html`, page(`分类 ${c}`, c, `<section class="hero"><h1>${esc(c)}</h1></section><div class="masonry">${ps.map((p) => card(p)).join("")}</div>`));
 
 let about = "自在飞花轻似梦，无边丝雨细如愁。";
 const aboutPath = path.join(ROOT, "src/content/spec/about.md");
