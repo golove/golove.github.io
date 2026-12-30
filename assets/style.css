@@ -29,7 +29,9 @@ html[data-mode="star"] body{background:
  radial-gradient(760px 480px at 60% 22%,#b45a8c40,transparent 65%),
  linear-gradient(180deg,#12082e,#241046 42%,#3a1a5e 72%,#4e2568)}
 body{margin:0;font-family:"Noto Serif SC","Songti SC",Georgia,serif;color:var(--ink);min-height:100vh;overflow-x:hidden;transition:background .8s ease,color .5s ease}
-#bg{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+/* 粒子层(花瓣/雪花/星星)在卡片之上：玻璃 backdrop-filter 会把卡片背后的
+   花瓣糊没，所以飘落层必须压在玻璃上面才看得见；pointer-events:none 不挡点击 */
+#bg{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:2}
 /* J: 梅枝是背景层，在卡片(.wrap z-index:1)背后，透过玻璃卡片隐约可见 */
 #fg{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
 .wrap{max-width:1180px;margin:auto;padding:28px 28px 60px;position:relative;z-index:1}
