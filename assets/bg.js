@@ -73,11 +73,11 @@ function drawSky(t,dt){
    if(s.y>1.04){s.y=-.04;s.x=Math.random();}
    if(s.x>1.05)s.x=-.05;if(s.x<-.05)s.x=1.05;
    x=s.x*W;y=s.y*H;var c=(s.front&&fctx2)?fctx2:ctx;
-   var L=(13*s.depth+6)*(s.front?1.45:.82),sq=Math.abs(Math.sin(t*1.6+s.ph))*.7+.3;
+   var L=(13*s.depth+6)*(s.front?1.45:1.05),sq=Math.abs(Math.sin(t*1.6+s.ph))*.7+.3;
    c.save();c.translate(x,y);c.rotate(s.rot);c.scale(sq,1);
-   c.globalAlpha=s.front?.62+.3*s.depth:.30+.34*s.depth;
+   c.globalAlpha=s.front?.62+.3*s.depth:.58+.38*s.depth;
    var pg=c.createLinearGradient(0,-L/2,0,L/2);
-   pg.addColorStop(0,"#ffd7e6");pg.addColorStop(1,"#f2a7c3");
+   pg.addColorStop(0,"#ffc9dd");pg.addColorStop(1,"#ec8ab0");
    c.fillStyle=pg;c.beginPath();
    c.moveTo(0,-L/2);c.bezierCurveTo(L*.34,-L*.28,L*.3,L*.22,0,L/2);
    c.bezierCurveTo(-L*.3,L*.22,-L*.34,-L*.28,0,-L/2);c.fill();
