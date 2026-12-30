@@ -140,13 +140,13 @@ function page(title, desc, body) {
   return `<!doctype html><html lang="zh-CN" data-mode="petal"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · golove</title><meta name="description" content="${esc(desc)}">
-<link rel="stylesheet" href="/assets/style.css?v=20261230-petal-back"><link rel="alternate" type="application/rss+xml" href="/rss.xml">
+<link rel="stylesheet" href="/assets/style.css?v=20261230-coverflow"><link rel="alternate" type="application/rss+xml" href="/rss.xml">
 </head><body>
 <canvas id="fg" aria-hidden="true"></canvas><canvas id="bg" aria-hidden="true"></canvas><canvas id="bg-front" aria-hidden="true"></canvas>
 <div class="wrap">${nav}
 ${body}
 <footer>✿ 自在飞花轻似梦，无边丝雨细如愁 ✿</footer></div>
-<script src="/assets/masonry.js?v=20261230-petal-back"></script><script src="/assets/bg.js?v=20261230-petal-back"></script></body></html>`;
+<script src="/assets/coverflow.js?v=20261230-coverflow"></script><script src="/assets/masonry.js?v=20261230-coverflow"></script><script src="/assets/bg.js?v=20261230-coverflow"></script></body></html>`;
 }
 
 const card = (p, big = false) => `<article class="card${big ? "" : " mini"}">
@@ -155,6 +155,19 @@ ${p.image ? `<div class="thumb img"><img src="${esc(p.image)}" alt="${esc(p.titl
 <${big ? "h2" : "h3"}><a href="/posts/${p.slug}/">${esc(p.title)}</a></${big ? "h2" : "h3"}>
 ${p.description ? `<p>${esc(p.description)}</p>` : ""}
 <div class="meta">${esc(p.date)}${p.tags.length ? " · " + p.tags.map(esc).join(" / ") : ""}</div></article>`;
+
+// Coverflow 精选行：取最新 9 篇（带图优先排前），头条下方一行立体轮播
+const coverCard = (p) => `<article class="cf-card"><a href="/posts/${p.slug}/" draggable="false">
+<div class="cf-img">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" draggable="false" onerror="this.remove()">` : ""}</div>
+<div class="cf-shade"><span class="tag">${esc(p.category)}</span>
+<h3>${esc(p.title)}</h3><div class="meta">${esc(p.date)}</div></div></a></article>`;
+const coverflow = (ps) => ps.length < 3 ? "" : `
+<section class="coverflow" aria-label="精选文章">
+<div class="cf-head"><h2>✦ 精选</h2><span>拖动 / 滚轮 / 点击切换</span></div>
+<div class="cf-stage" tabindex="0">${ps.map(coverCard).join("")}
+<button type="button" class="cf-nav cf-prev" aria-label="上一张">‹</button>
+<button type="button" class="cf-nav cf-next" aria-label="下一张">›</button></div>
+<div class="cf-dots"></div></section>`;
 
 async function write(rel, content) {
   const abs = path.join(DIST, rel);
@@ -178,6 +191,7 @@ await write("index.html", page("golove 的绣布杂志", "自动收集 GitHub Tr
 <p id="hero-desc">自动收集 GitHub Trending，也记录自己做的软件和生活。</p>
 <span class="hint" id="hero-hint">右上角可切换 花瓣 / 星空 / 雪花</span></section>
 ${head ? `<div class="headline">${card(head, true)}</div>` : ""}
+${coverflow([...posts].sort((a,b)=>(b.image?1:0)-(a.image?1:0)).slice(0,9))}
 <div class="masonry">${rest.map((p) => card(p)).join("")}</div>`));
 
 // 文章页
