@@ -140,13 +140,13 @@ function page(title, desc, body) {
   return `<!doctype html><html lang="zh-CN" data-mode="petal"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · golove</title><meta name="description" content="${esc(desc)}">
-<link rel="stylesheet" href="/assets/style.css?v=20261230-cfperf"><link rel="alternate" type="application/rss+xml" href="/rss.xml">
+<link rel="stylesheet" href="/assets/style.css?v=20261230-cfwheel"><link rel="alternate" type="application/rss+xml" href="/rss.xml">
 </head><body>
 <canvas id="fg" aria-hidden="true"></canvas><canvas id="bg" aria-hidden="true"></canvas><canvas id="bg-front" aria-hidden="true"></canvas>
 <div class="wrap">${nav}
 ${body}
 <footer>✿ 自在飞花轻似梦，无边丝雨细如愁 ✿</footer></div>
-<script src="/assets/coverflow.js?v=20261230-cfperf"></script><script src="/assets/masonry.js?v=20261230-cfperf"></script><script src="/assets/bg.js?v=20261230-cfperf"></script></body></html>`;
+<script src="/assets/coverflow.js?v=20261230-cfwheel"></script><script src="/assets/masonry.js?v=20261230-cfwheel"></script><script src="/assets/bg.js?v=20261230-cfwheel"></script></body></html>`;
 }
 
 const card = (p, big = false) => `<article class="card${big ? "" : " mini"}">

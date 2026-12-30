@@ -122,6 +122,9 @@
   let dragging = false, startX = 0, startPos = 0, moved = 0, dragRaf = null;
   let lastX = 0, lastMoveT = 0, dragVel = 0; // 张/秒
   stage.addEventListener("pointerdown", (e) => {
+    // 左右按钮在 stage 里面：若在这里 setPointerCapture，click 会被重定向到 stage，
+    // 按钮永远收不到 click（圆点在 stage 外所以一直正常）。按钮按下直接放行。
+    if (e.target.closest(".cf-nav")) return;
     dragging = true; moved = 0; startX = lastX = e.clientX; startPos = pos;
     dragVel = 0; lastMoveT = performance.now();
     if (raf) { cancelAnimationFrame(raf); raf = null; }
@@ -166,18 +169,21 @@
     });
   });
 
-  // 滚轮：累积位移满一格切一张（触控板细滚不乱跳），横滚优先、纵滚放行页面
-  let wheelAcc = 0, wheelLock = 0;
+  // 滚轮/触控板横滑：连续目标而非一格一跳。
+  // 旧逻辑「累积满 42px 切一张 + 240ms 锁定且锁定期间事件全丢」在触控板上
+  // 把一次横滑切成断续的单步、惯性全被吞掉，所以卡；点圆点是单次弹簧所以流畅。
+  // 现在：每个 wheel 事件只把 delta 折算成小数张数累加到 target（O(1)，不渲染），
+  // 弹簧在 rAF 里平滑跟随移动中的目标；停手 140ms 后吸附到最近一张。
+  let wheelSnapT = 0;
   stage.addEventListener("wheel", (e) => {
     if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; // 纵向滚动不劫持
     e.preventDefault();
-    const now = performance.now();
-    if (now - wheelLock < 240) return;
-    wheelAcc += e.deltaX;
-    if (Math.abs(wheelAcc) < 42) return;
-    wheelLock = now;
-    go(Math.round(target) + (wheelAcc > 0 ? 1 : -1));
-    wheelAcc = 0;
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1; // 行/页 → px
+    // 位移按中心距折算成张数，1:1 跟手；触控板惯性尾巴自然延续，不丢事件
+    target = Math.max(0, Math.min(N - 1, target + (e.deltaX * unit) / (cardW() * CENTER)));
+    kick();
+    clearTimeout(wheelSnapT);
+    wheelSnapT = setTimeout(() => go(Math.round(target)), 140);
   }, { passive: false });
 
   let resizeT = 0;
