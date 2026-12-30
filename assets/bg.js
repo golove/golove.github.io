@@ -13,6 +13,7 @@ var mode="petal";
 try{var q=new URLSearchParams(location.search).get("mode");
  if(q&&MODES[q])mode=q;else{var saved=localStorage.getItem("golove-bg-mode");if(saved&&MODES[saved])mode=saved;}}catch(e){}
 var canvas=document.getElementById("bg"),ctx=canvas.getContext("2d");
+var front=document.getElementById("bg-front"),fctx2=front?front.getContext("2d"):null;
 var W=0,H=0,sky=[],meteors=[],running=true,raf=0,start=performance.now();
 var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function seedRand(s){s=s>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
@@ -22,9 +23,11 @@ function build(){
  var n=Math.max(90,Math.min(260,Math.round(W*H/9000)));
  for(var j=0;j<n;j++)sky.push({x:rand(),y:rand(),r:.6+rand()*1.9,ph:rand()*6.28,
    fall:.008+rand()*.02,sway:.4+rand()*1.2,rot:rand()*6.28,vr:(rand()-.5)*.02,depth:.35+rand()*.65});
+ /* 花瓣景深分层：约两成近景花瓣飘在卡片前，其余在卡片后 */
+ for(var k=0;k<sky.length;k++)sky[k].front=sky[k].depth>.86;
 }
 var DPRG=1;function resize(){var DPR=Math.min(devicePixelRatio||1,1.25);DPRG=DPR;W=innerWidth;H=innerHeight;
- canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);fg.width=W*DPR;fg.height=H*DPR;fctx.setTransform(DPR,0,0,DPR,0,0);build();
+ canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);if(front){front.width=W*DPR;front.height=H*DPR;fctx2.setTransform(DPR,0,0,DPR,0,0);}fg.width=W*DPR;fg.height=H*DPR;fctx.setTransform(DPR,0,0,DPR,0,0);build();
  if(reduced)draw(performance.now()+3000);}
 /* 会走的星：偶尔慢慢移到新位置停下 */
 var walker={x:.72,y:.16,tx:.72,ty:.16,next:6,moving:false};
@@ -69,19 +72,20 @@ function drawSky(t,dt){
    s.y+=s.fall*dt*.8;s.x+=(gust*.0009+.0002)*s.depth+Math.sin(t*s.sway+s.ph)*.0002;s.rot+=s.vr;
    if(s.y>1.04){s.y=-.04;s.x=Math.random();}
    if(s.x>1.05)s.x=-.05;if(s.x<-.05)s.x=1.05;
-   x=s.x*W;y=s.y*H;var L=13*s.depth+6,sq=Math.abs(Math.sin(t*1.6+s.ph))*.7+.3;
-   ctx.save();ctx.translate(x,y);ctx.rotate(s.rot);ctx.scale(sq,1);
-   ctx.globalAlpha=.42+.42*s.depth;
-   var pg=ctx.createLinearGradient(0,-L/2,0,L/2);
+   x=s.x*W;y=s.y*H;var c=(s.front&&fctx2)?fctx2:ctx;
+   var L=(13*s.depth+6)*(s.front?1.45:.82),sq=Math.abs(Math.sin(t*1.6+s.ph))*.7+.3;
+   c.save();c.translate(x,y);c.rotate(s.rot);c.scale(sq,1);
+   c.globalAlpha=s.front?.62+.3*s.depth:.30+.34*s.depth;
+   var pg=c.createLinearGradient(0,-L/2,0,L/2);
    pg.addColorStop(0,"#ffd7e6");pg.addColorStop(1,"#f2a7c3");
-   ctx.fillStyle=pg;ctx.beginPath();
-   ctx.moveTo(0,-L/2);ctx.bezierCurveTo(L*.34,-L*.28,L*.3,L*.22,0,L/2);
-   ctx.bezierCurveTo(-L*.3,L*.22,-L*.34,-L*.28,0,-L/2);ctx.fill();
-   ctx.globalAlpha*=.55;ctx.strokeStyle="#d97ba6";ctx.lineWidth=1;
-   ctx.beginPath();ctx.moveTo(0,-L/2+2);ctx.lineTo(0,L/2-2);ctx.stroke();
-   ctx.restore();}
+   c.fillStyle=pg;c.beginPath();
+   c.moveTo(0,-L/2);c.bezierCurveTo(L*.34,-L*.28,L*.3,L*.22,0,L/2);
+   c.bezierCurveTo(-L*.3,L*.22,-L*.34,-L*.28,0,-L/2);c.fill();
+   c.globalAlpha*=.55;c.strokeStyle="#d97ba6";c.lineWidth=1;
+   c.beginPath();c.moveTo(0,-L/2+2);c.lineTo(0,L/2-2);c.stroke();
+   c.restore();}
  }
- ctx.globalAlpha=1;
+ ctx.globalAlpha=1;if(fctx2)fctx2.globalAlpha=1;
 }
 
 var fg=document.getElementById("fg"),fctx=fg.getContext("2d");
@@ -208,7 +212,7 @@ function drawPlum(t){
 var lastT=0;
 function draw(now){
  var t=(now-start)/1000,dt=Math.min(.05,lastT?(now-lastT)/1000:.016);lastT=now;
- var P=MODES[mode];ctx.clearRect(0,0,W,H);
+ var P=MODES[mode];ctx.clearRect(0,0,W,H);if(fctx2)fctx2.clearRect(0,0,W,H);
  drawSky(t,dt);
  ctx.globalAlpha=1;
  drawPlum(t);
