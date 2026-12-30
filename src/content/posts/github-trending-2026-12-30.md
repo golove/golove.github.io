@@ -4,6 +4,7 @@ published: 2026-12-30
 description: "本期 GitHub Trending 项目聚焦 AI 技术在游戏开发、网络安全、新闻过滤和即时通讯领域的创新应用。"
 tags: ["GitHub", "Trending", "开源", "项目观察", "AI"]
 category: 热点追踪
+image: "https://raw.githubusercontent.com/0x0funky/agent-sprite-forge/main/src/banner.png"
 draft: false
 ---
 
@@ -26,6 +27,8 @@ Agent Sprite Forge 通过集成多种 AI 工具实现 2D 游戏艺术生成，�
 ## 1. agent-sprite-forge
 
 > **仓库**：[0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge)　·　**今日新增**：⭐ +2,086　·　**语言**：Python
+
+![agent-sprite-forge](https://raw.githubusercontent.com/0x0funky/agent-sprite-forge/main/src/banner.png)
 
 Agent Sprite Forge 利用 AI 将文本请求转换为 2D 游戏艺术，包括角色、动作、地图和可玩的浏览器游戏。它通过集成 Claude Code、Codex、Grok 和 Antigravity 等多种 AI 工具来实现这一功能。
 
@@ -52,6 +55,8 @@ Agent Sprite Forge 因其集成了多种 AI 工具并提供了丰富的游戏内
 
 > **仓库**：[BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon)　·　**今日新增**：⭐ +2,508　·　**语言**：Python
 
+![Decepticon](https://raw.githubusercontent.com/BitterSecurity/Decepticon/main/assets/web-preview/01-workspace.png)
+
 Decepticon 是一款自主化的红队代理工具，用于网络安全渗透测试，通过 AI 技术自动执行攻击和测试任务，生成分析报告。
 
 ### 功能与特点
@@ -76,6 +81,8 @@ Decepticon 因其自主化 AI 红队代理的特性，在 GitHub 上获得较高
 ## 3. Horizon
 
 > **仓库**：[Thysrael/Horizon](https://github.com/Thysrael/Horizon)　·　**今日新增**：⭐ +1,197　·　**语言**：Python
+
+![Horizon](https://raw.githubusercontent.com/Thysrael/Horizon/main/docs/assets/overview_en.png)
 
 Horizon 通过 AI 技术帮助用户过滤新闻信息，减少噪音，提供个性化的每日新闻摘要，支持多种内容源和输出格式。
 
@@ -102,6 +109,8 @@ Horizon 因其 AI 驱动的个性化新闻摘要功能上榜，目前 stars 数�
 
 > **仓库**：[thisnick/agent-wechat](https://github.com/thisnick/agent-wechat)　·　**今日新增**：⭐ +1,877　·　**语言**：Rust
 
+![agent-wechat](https://opengraph.githubassets.com/1/thisnick/agent-wechat)
+
 Agent WeChat 是一个开源的桌面端微信客户端替代品，支持命令行、API 和 AI 代理，无需运行官方微信即可使用。它基于官方 Linux 微信实现，旨在将完整的微信客户端功能带到桌面、命令行、API 和 AI 代理。
 
 ### 功能与特点
@@ -126,6 +135,8 @@ Agent WeChat 因其直接与微信协议交互的方式和跨平台支持（Rust
 ## 5. raea
 
 > **仓库**：[shinyobjectz/raea](https://github.com/shinyobjectz/raea)　·　**今日新增**：⭐ +295　·　**语言**：TypeScript
+
+![raea](https://raw.githubusercontent.com/shinyobjectz/raea/main/.github/readme/banner.webp)
 
 该项目是一个AI驱动的渲染引擎，允许用户通过TypeScript和Solid.js、Three.js等技术，在本地GPU上创建视频、动态图形、3D和游戏。用户通过AI代理进行内容编辑，并指定修改内容。
 

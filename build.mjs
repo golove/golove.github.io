@@ -120,7 +120,7 @@ async function loadPosts() {
         description: meta.description || "",
         tags: Array.isArray(meta.tags) ? meta.tags : [],
         category: meta.category || "随笔",
-        image: meta.image || "",
+        image: meta.image || (body.match(/!\[[^\]]*\]\((https?:[^)\s]+)/)?.[1] || body.match(/<img[^>]+src=["'](https?:[^"']+)["']/)?.[1] || ""),
         html: mdToHtml(body.replace(/^#\s+.*\n/, "")),
       });
     }
@@ -150,7 +150,7 @@ ${body}
 }
 
 const card = (p, big = false) => `<article class="card${big ? "" : " mini"}">
-${big ? `<div class="thumb">${esc(p.category)}</div>` : ""}
+${p.image ? `<div class="thumb img"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" onerror="this.parentNode.remove()"></div>` : big ? `<div class="thumb">${esc(p.category)}</div>` : ""}
 <span class="tag">${esc(p.category)}</span>
 <${big ? "h2" : "h3"}><a href="/posts/${p.slug}/">${esc(p.title)}</a></${big ? "h2" : "h3"}>
 ${p.description ? `<p>${esc(p.description)}</p>` : ""}

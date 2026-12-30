@@ -140,6 +140,41 @@ async function fetchRepositoryReadme(repoPath) {
 	return response.text();
 }
 
+// 从 README 里挑一张真实项目图：优先截图/演示图，跳过徽章；
+// 没有合适的就用 GitHub 官方社交预览图（opengraph），不编造图片。
+function extractProjectImage(repo, readme) {
+	const candidates = [];
+	for (const m of readme.matchAll(/!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) candidates.push(m[1]);
+	for (const m of readme.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)) candidates.push(m[1]);
+	for (const m of readme.matchAll(/<source[^>]+srcset=["']([^"'\s]+)/gi)) candidates.push(m[1]);
+	const bad = /(badge|shield|codecov|coveralls|ci\.|workflow|actions|license|stars?|forks?|downloads?|version|npm|pypi|build|status|contributors?|sponsor|opencollective|hits|visitor|profile-views)/i;
+	const scored = [];
+	for (let raw of candidates) {
+		raw = decodeHtmlEntities(raw.trim());
+		if (!raw || raw.startsWith("data:")) continue;
+		let url;
+		if (/^https?:\/\//i.test(raw)) url = raw;
+		else {
+			const rel = raw.replace(/^\.\//, "").replace(/^\//, "");
+			url = `https://raw.githubusercontent.com/${repo.full_name}/${repo.default_branch || "main"}/${rel}`;
+		}
+		// github.com/.../blob/... 转 raw
+		url = url.replace(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/(blob|raw)\//, "https://raw.githubusercontent.com/$1/");
+		const lower = url.toLowerCase();
+		if (bad.test(lower)) continue;
+		if (/\.svg(\?|$)/.test(lower)) continue;
+		if (!/\.(png|jpe?g|gif|webp|avif)(\?|$)/.test(lower) && !/(user-images\.githubusercontent|githubusercontent\.com\/.*\/(assets|images)|camo\.githubusercontent)/.test(lower)) continue;
+		let score = 0;
+		if (/(screenshot|screen|demo|preview|example|showcase|banner|hero|cover)/.test(lower)) score += 3;
+		if (/\.(png|jpe?g|webp)(\?|$)/.test(lower)) score += 1;
+		if (/(logo|icon|avatar)/.test(lower)) score -= 2;
+		scored.push({ url, score });
+	}
+	scored.sort((a, b) => b.score - a.score);
+	if (scored.length) return scored[0].url;
+	return `https://opengraph.githubassets.com/1/${repo.full_name}`;
+}
+
 function extractIntroParagraphs(readme) {
 	const lines = readme.split("\n");
 	const paragraphs = [];
@@ -516,7 +551,7 @@ function buildPostContent({ today, repositories, editorial }) {
 				.filter(Boolean)
 				.join("　·　");
 
-			return `## ${index + 1}. ${item.repo.name}\n\n> ${meta}\n\n${introParagraph}\n\n### 功能与特点\n\n${featureList}\n\n**适合什么人**：${item.audience}\n\n:::tip[点评]\n${item.comment}\n:::`;
+			return `## ${index + 1}. ${item.repo.name}\n\n> ${meta}\n\n${item.image ? `![${item.repo.name}](${item.image})\n\n` : ""}${introParagraph}\n\n### 功能与特点\n\n${featureList}\n\n**适合什么人**：${item.audience}\n\n:::tip[点评]\n${item.comment}\n:::`;
 		})
 		.join("\n\n---\n\n");
 
@@ -526,7 +561,7 @@ published: ${today.iso}
 description: ${JSON.stringify(description)}
 tags: ["GitHub", "Trending", "开源", "项目观察", "AI"]
 category: 热点追踪
-draft: false
+${repositories[0]?.image ? `image: ${JSON.stringify(repositories[0].image)}\n` : ""}draft: false
 ---
 
 # GitHub 热门项目观察（${today.zh}）
@@ -587,6 +622,7 @@ async function main() {
 			repo,
 			trendingDescription: trendingRepo.trendingDescription,
 			starsToday: trendingRepo.starsToday,
+			image: extractProjectImage(repo, readme),
 			introParagraphs: extractIntroParagraphs(readme),
 			features: extractFeatureBullets(readme),
 			traits: inferTraits(repo, readme, trendingRepo.trendingDescription),
